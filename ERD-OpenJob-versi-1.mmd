@@ -1,0 +1,65 @@
+erDiagram
+    users ||--o{ applications : "melamar"
+    users ||--o{ bookmarks : "menyimpan"
+    companies ||--o{ jobs : "memiliki"
+    categories ||--o{ jobs : "mengelompokkan"
+    jobs ||--o{ applications : "menerima"
+    jobs ||--o{ bookmarks : "disimpan di"
+
+    users {
+        varchar id PK
+        varchar name
+        varchar email UK
+        text password
+        varchar role
+        timestamp created_at
+        timestamp updated_at
+    }
+    authentications {
+        text token PK
+    }
+    companies {
+        varchar id PK
+        varchar name
+        varchar location
+        text description
+        timestamp created_at
+        timestamp updated_at
+    }
+    categories {
+        varchar id PK
+        varchar name
+        timestamp created_at
+        timestamp updated_at
+    }
+    jobs {
+        varchar id PK
+        varchar company_id FK
+        varchar category_id FK
+        varchar title
+        text description
+        varchar job_type
+        varchar experience_level
+        varchar location_type
+        varchar location_city
+        bigint salary_min
+        bigint salary_max
+        boolean is_salary_visible
+        varchar status
+        timestamp created_at
+        timestamp updated_at
+    }
+    applications {
+        varchar id PK
+        varchar user_id FK
+        varchar job_id FK
+        varchar status
+        timestamp created_at
+        timestamp updated_at
+    }
+    bookmarks {
+        varchar id PK
+        varchar user_id FK
+        varchar job_id FK
+        timestamp created_at
+    }
